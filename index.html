@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <title>Rhetorical Strategies</title>
+    <link rel="icon" type="image/x-icon" href="./assets/Logo_last.png" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url("assets/Backgrounds.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            object-fit: cover;
+            min-height: 100vh;
+        }
+
+        #heading {
+            text-align: center;
+            background-color: whitesmoke;
+            padding: 10px 20px;
+            margin: 10px auto;
+            color: black;
+            font-size: 2em;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            width: fit-content;
+            border-radius: 10px;
+        }
+
+        .activity {
+            margin: 20px auto;
+            padding: 0 2%;
+            display: flex;
+            gap: 2%;
+            align-items: flex-start;
+        }
+
+        /* Question Buttons Sidebar - 6% */
+        .sidebar {
+            width: 100px;
+            height: fit-content;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .questionButtons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        
+       .qBtn {
+            padding: 12% 9%;
+            border: none;
+            border-radius: 10px;
+            background-color: #f5f5f5; /* Grayish white background */
+            color: black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 85%;
+            text-align: center;
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8); /* Dark shadow bottom right */
+            position: relative;
+        }
+
+        .qBtn:hover {
+            background-color: #e8e8e8;
+            transform: translateY(-1px);
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .qBtn.active {
+            background-color: #f5f5f5;
+            box-shadow: none; /* Remove shadow when active */
+            border: 3px solid #000; /* Dark black outline */
+            transform: translateY(2px); /* Pressed effect */
+        }
+
+        .qBtn:active {
+            box-shadow: none;
+            border: 3px solid #000;
+            transform: translateY(2px);
+        }
+
+        /* Story Section - 45% */
+        .storySection {
+            flex: 0 0 40%;
+            background: white;
+            border-radius: 20px;
+            padding: 15px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-height: 70vh;
+            min-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .storyContent {
+            font-size: 1.2em;
+           
+            color: #333;
+        }
+
+        .storyContent p {
+            margin-bottom: 15px;
+        }
+
+        .storyContent strong {
+            color: #667eea;
+        }
+
+        /* Question Section - 45% */
+        .questionSection {
+            flex: 0 0 50%;
+            display: flex;
+            flex-direction: column;
+           
+        }
+
+        .questionContainer {
+            background: white;
+            border-radius: 20px;
+            padding: 15px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+             max-height: 70vh;
+            min-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .questionText {
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            color: #333;
+            line-height: 1.4;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .optionGrid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .optionBtn {
+            padding: 15px 20px;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3em;
+            text-align: center;
+            position: relative;
+        }
+
+        .optionBtn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .optionBtn.correct {
+            background: #d4edda;
+            border-color: #4CAF50;
+            color: #155724;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .optionBtn.incorrect {
+            background: #f8d7da;
+            border-color: #f44336;
+            color: #721c24;
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .feedbackSection {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .feedbackText {
+            font-size: 1.2em;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .nextBtn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nextBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .finalScreen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 20px;
+            color: white;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        /* Scrollbar styling */
+        .storySection::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        /* Question Container Scrollbar styling */
+        .questionContainer::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+        /* Final full screen mode */
+.fullscreen-final .sidebar,
+.fullscreen-final .storySection {
+    display: none !important;
+}
+
+.fullscreen-final .questionSection {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+
+.fullscreen-final .questionContainer {
+    max-height: none;
+    height: 70vh;
+}
+
+
+        /* Responsive design */
+        
+    </style>
+</head>
+
+<body>
+    <div class="header" style="
+      width: auto;
+      box-shadow: 5px 5px 10px rgb(0, 0, 0);
+      padding-bottom: 10px;
+      background-color: white;
+    ">
+        <img src="./assets/Logo.png" width="5%" style="float: left; margin-top: 25px; text-align: left"
+            class="img-responsive" />
+        <span>
+            <img src="./assets/header.png" width="30%" height="" class="img-responsive" style="text-align: left" />
+        </span>
+    </div>
+    <div>
+        <p id="heading">Rhetorical Strategies</p>
+    </div>
+
+    <div class="activity">
+        <!-- Left Sidebar - Question Buttons (6%) -->
+        <div class="sidebar">
+            <div class="questionButtons" id="questionButtons"></div>
+        </div>
+
+        <!-- Middle - Story Section (45%) -->
+        <div class="storySection">
+            <div class="storyContent" id="storyContent"></div>
+        </div>
+
+        <!-- Right - Question Section (45%) -->
+        <div class="questionSection">
+            <div class="questionContainer">
+                <div id="questionContent" class="questionContent"></div>
+
+                <div class="finalScreen" id="finalScreen" style="display:none;">
+                    <div>
+                        <h2>🎉 Well Done!</h2>
+                        <p>You've completed all questions!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        let selectedAnswer = null;
+        let data = [
+
+{
+"questionNo":"Q1",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Which of the following lines from Passage 3 contains a rhetorical question?",
+"options":[
+"\"These are not comfortable questions.\"",
+"\"Discomfort is a far smaller price to pay than the alternative.\"",
+"\"Can we afford to wait any longer?\"",
+"\"The alternative is a silence we will never be able to take back.\""
+],
+"correct":2
+},
+{
+"questionNo":"Q2",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Which of the following lines from Passage 5 contains a rule of three?",
+"options":[
+"\"Not one of these three things is optional.\"",
+"\"We must act with urgency, we must act with honesty, and we must act together.\"",
+"\"Urgency without honesty produces panic.\"",
+"\"It belongs to all of us — and so does the responsibility to face it.\""
+],
+"correct":1
+},
+{
+"questionNo":"Q3",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Is Passage 6 using repetition as a rhetorical strategy? If yes/no, which option correctly identifies it and explains how?",
+"options":[
+"No — Passage 6 uses a rule of three, not repetition.",
+"Yes — the word \"every\" is repeated deliberately across multiple sentences to drive home that no action, however small, is meaningless.",
+"Yes — the phrase \"small actions\" is repeated twice, comparing individual effort to drops of water in the ocean.",
+"No — Passage 6 uses rhetorical questions, not repetition."
+],
+"correct":1
+},
+{
+"questionNo":"Q4",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Is Passage 4 using a rhetorical question? If yes/no, which option correctly identifies it?",
+"options":[
+"Yes — \"Some will say the problem is too large\" is a rhetorical question in disguise.",
+"Yes — \"What stands between us and a better future is not impossibility\" is a rhetorical question.",
+"No — Passage 4 uses repetition of \"some will say\" but contains no rhetorical questions.",
+"No — Passage 4 contains no rhetorical devices of any kind."
+],
+"correct":2
+},
+{
+"questionNo":"Q5",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Read Passage 3. Which rhetorical strategy is most apparent and dominantly used throughout the passage?",
+"options":[
+"Rule of Three",
+"Repetition",
+"Rhetorical Question",
+"None of the above"
+],
+"correct":2
+},
+{
+"questionNo":"Q6",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Read Passage 5. Which rhetorical strategy is most apparent and dominant throughout the passage?",
+"options":[
+"Rule of Three",
+"Repetition",
+"Rhetorical Question",
+"None of the above"
+],
+"correct":0
+},
+{
+"questionNo":"Q7",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"A teacher asked Priya and James to each find a sentence from the speech that uses repetition as a rhetorical strategy. Here is what they picked: <br><b>Priya: \"Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters.\"<br> James: \"Some will say the problem is too large. Some will say it is someone else's responsibility. Some will say it is too late.\"<br> Who is correct?</b>",
+"options":[
+"Only Priya",
+"Only James",
+"Both Priya and James",
+"Neither"
+],
+"correct":2
+},
+{
+"questionNo":"Q8",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"A teacher asked Sofia and Rayan to each find a sentence from the speech that uses a rule of three. Here is what they picked:<br><b>Sofia: \"Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received?\"<br>Rayan: \"We must act with urgency, we must act with honesty, and we must act together.\"<br>Who is correct?</b>",
+"options":[
+"Only Sofia",
+"Only Rayan",
+"Both Sofia and Rayan",
+"Neither"
+],
+"correct":1
+},
+{
+"questionNo":"Q9",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Here is a sentence from Passage 3:<br><b> \"Can we afford to wait any longer?\"</b><br> A student rewrote it as: <br><b>\"We cannot afford to wait any longer.\"<br> What has the student changed, and what has been lost?</b>",
+"options":[
+"The student removed a rule of three — the three grouped ideas and the rhythm they created are gone.",
+"The student removed repetition — the deliberate return of a word or phrase that built momentum has been broken.",
+"The student removed a rhetorical question — the question that pulls the audience in and forces them to answer in their own mind has been replaced with a direct statement that simply tells them what to think.",
+"Nothing significant has been lost — both sentences make the same point equally well."
+],
+"correct":2
+},
+{
+"questionNo":"Q10",
+"story":"<b>Protecting The Environment</b><br><br><b>Passage 1</b><br>Look around you. The air you breathe, the water you drink, the ground beneath your feet — none of it appeared by accident. It took millions of years to build the world we inherited. Forests that filter our air, rivers that carry life from mountain to sea, soil that feeds billions of people every single day. We did not create any of it. We were simply handed it. The question is not whether this world is worth protecting. The question is whether we are willing to do what protecting it requires.<br><br><b>Passage 2</b><br>The facts are not difficult to find. Temperatures are rising. Ice caps are melting. Species are disappearing at a rate faster than at any point in human history. Every year, we lose an area of forest the size of a small country. Every year, millions of tonnes of plastic enter our oceans. Every year, communities around the world — many of them the poorest, many of them the least responsible for what is happening — face floods, droughts, and storms of a kind they have never seen before. The evidence is not hidden. It is simply being ignored.<br><br><b>Passage 3</b><br>Can we afford to wait any longer? Can we afford to look away while the evidence mounts and the damage deepens? Can we honestly hand the next generation a world more broken than the one we received, and call that acceptable? These are not comfortable questions. But they are the questions that matter most right now, and they deserve honest answers. Discomfort is a far smaller price to pay than the alternative. The alternative is a silence we will never be able to take back.<br><br><b>Passage 4</b><br>Some will say the problem is too large. Some will say it is someone else's responsibility — the governments, the corporations, the scientists. Some will say it is too late. But history is full of problems that looked too large, too complicated, and too far gone — until the moment people decided they were not. The walls we build in our minds are always taller than the walls that actually exist. What stands between us and a better future is not impossibility. It is the decision to begin.<br><br><b>Passage 5</b><br>We must act with urgency, we must act with honesty, and we must act together. Not one of these three things is optional. Urgency without honesty produces panic. Honesty without urgency produces paralysis. And either without unity produces nothing at all. This is not a problem any single person, any single country, or any single generation can solve alone. It belongs to all of us — and so does the responsibility to face it.<br><br><b>Passage 6</b><br>Every choice matters. Every reusable bag, every tree planted, every vote cast for leaders who take this seriously, every conversation that refuses to let the subject be changed — matters. Do not let anyone tell you that small actions are meaningless. Small actions, taken by enough people, consistently enough, over enough time, are how the world changes. They are the only way the world has ever changed. The ocean is made of individual drops of water. Never underestimate what your drop contributes.<br><br><b>Passage 7</b><br>We inherited a world of extraordinary beauty and extraordinary fragility. We did not ask for the responsibility that comes with it — but we have it, whether we asked for it or not. The Earth does not need us to save it. It survived long before we arrived, and it will survive long after we are gone. What we are really deciding is whether we will be here to see it. We have the knowledge. We have the tools. What we need now is the will. And will — unlike oil, unlike coal, unlike so many of the things we have spent and wasted — is something we can always choose to find more of.",
+"question":"Here is a sentence from Passage 5: <br><b>\"We must act with urgency, we must act with honesty, and we must act together.\" </b><br>A student rewrote it as: <br><b>\"We must act urgently, honestly, and together.\"<br> What has the student changed and what has been lost?</b>",
+"options":[
+"The student removed the rule of three entirely — urgency, honesty, and togetherness no longer appear.",
+"The student removed repetition — the deliberate return of \"we must act\" three times, which gave each commitment its own separate weight, has been collapsed into a single short clause.",
+"The student removed a rhetorical question — the question has been turned into a statement.",
+"Nothing important has been lost — the rewritten version is cleaner and equally powerful."
+],
+"correct":1
+}
+]
+
+        window.onload = () => {
+            renderButtons();
+            renderStory();
+            renderQuestion();
+        };
+
+        function renderButtons() {
+            const container = document.getElementById('questionButtons');
+            container.innerHTML = '';
+            data.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = item.questionNo;
+                btn.className = 'qBtn' + (index === currentIndex ? ' active' : '');
+                btn.onclick = () => {
+                    currentIndex = index;
+                    selectedAnswer = null;
+                    renderStory();
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderStory() {
+            const storyContent = document.getElementById('storyContent');
+            const q = data[currentIndex];
+            
+            if (q.story && Array.isArray(q.story)) {
+                storyContent.innerHTML = q.story.join('');
+            } else if (q.story) {
+                storyContent.innerHTML = q.story;
+            } else {
+                storyContent.innerHTML = '<p>No story content available.</p>';
+            }
+        }
+
+        function renderQuestion() {
+            const questionContent = document.getElementById('questionContent');
+            const finalScreen = document.getElementById('finalScreen');
+
+            if (currentIndex >= data.length) {
+    questionContent.style.display = 'none';
+    finalScreen.style.display = 'flex';
+
+    // Enable full screen final view
+    document.querySelector('.activity').classList.add('fullscreen-final');
+
+    return;
+}
+
+
+            const q = data[currentIndex];
+            let html = '';
+
+            html += `<h3 class='questionText'>${q.question}</h3>`;
+            html += `<div class="optionGrid">`;
+            
+            q.options.forEach((opt, idx) => {
+                html += `<button class="optionBtn" onclick="handleOptionClick(${idx})">${opt}</button>`;
+            });
+
+            html += `</div>`;
+            html += `<div class="feedbackSection">
+                        <p class="feedbackText" id="feedbackText"></p>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                     </div>`;
+
+            questionContent.innerHTML = html;
+            questionContent.style.display = 'block';
+            finalScreen.style.display = 'none';
+            renderButtons();
+        }
+
+        function handleOptionClick(index) {
+            if (selectedAnswer !== null) return;
+
+            selectedAnswer = index;
+            const q = data[currentIndex];
+            const feedback = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const optionBtns = document.querySelectorAll('.optionBtn');
+
+            optionBtns.forEach((btn) => {
+                btn.style.pointerEvents = 'none';
+            });
+
+            if (index === q.correct) {
+                optionBtns[index].classList.add('correct');
+                feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`;
+                feedback.style.color = '#4CAF50';
+                nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+                nextBtn.style.display = 'block';
+            } else {
+                optionBtns[index].classList.add('incorrect');
+                feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`;
+                feedback.style.color = '#f44336';
+
+                optionBtns.forEach((btn, idx) => {
+                    if (idx !== index) {
+                        btn.style.pointerEvents = 'auto';
+                    }
+                });
+                selectedAnswer = null;
+            }
+        }
+
+        function handleNext() {
+            if (currentIndex + 1 < data.length) {
+                currentIndex++;
+                selectedAnswer = null;
+                renderStory();
+                renderQuestion();
+            } else {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+    </script>
+</body>
+
+</html>
